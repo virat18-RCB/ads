@@ -1,0 +1,26 @@
+import numpy as np
+import pandas as pd
+from scipy.stats import chi2_contingency
+
+np.random.seed(42)
+df = pd.DataFrame({
+    "Customer_Tier": np.random.choice(["Bronze", "Silver", "Gold"], size=100),
+    "Purchasing_Platform": np.random.choice(
+        ["App", "Website", "Store"], size=100
+    ),
+})
+
+observed = pd.crosstab(df["Customer_Tier"], df["Purchasing_Platform"])
+
+chi2_stat, p_value, dof, expected = chi2_contingency(observed)
+
+print(f"Chi-square statistic : {chi2_stat:.4f}")
+print(f"p-value : {p_value}")
+print(f"Degree of freedom : {dof}")
+print(f"Expected frequency :\n{expected}")
+
+alpha = 0.05
+if p_value < alpha:
+  print("Result : Reject the null hypothesis")
+else:
+  print("Result : Fail to reject the null hypothesis")
