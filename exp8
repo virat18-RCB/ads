@@ -1,0 +1,23 @@
+import numpy as np
+import pandas as pd
+from sklearn.datasets import load_diabetes
+from sklearn.experimental import enable_iterative_imputer
+from sklearn.impute import IterativeImputer
+
+# Load full real-world dataset (442 rows, works offline)
+df = load_diabetes(as_frame=True).frame[['age', 'bmi', 'bp']]
+
+# Add missing values in rows 1, 2, and 3
+df.iloc[2, 0] = np.nan
+df.iloc[1, 1] = np.nan
+df.iloc[3, 2] = np.nan
+print("Original DataFrame:\n", df.head())
+
+# 1. Single Imputation (Mean)
+single_df = df.fillna(df.mean())
+print("\nAfter Mean Imputation:\n", single_df.head())
+
+# 2. Multiple Imputation (Iterative / MICE)
+imputer = IterativeImputer(max_iter=10, random_state=0)
+multi_df = pd.DataFrame(imputer.fit_transform(df), columns=df.columns)
+print("\nAfter Multiple Imputation:\n", multi_df.head())
