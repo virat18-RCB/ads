@@ -1,0 +1,26 @@
+import pandas as pd
+
+
+df = pd.read_csv(r'C:\Users\m6360\Downloads\diabetes.csv')
+
+print("PIMA INDIANS DIABETES - UNIVARIATE ANALYSIS\n")
+summary = []
+
+# 2. Loop through numeric columns and calculate statistics
+for col in df.select_dtypes(include='number').columns:
+    summary.append({
+        'Feature': col,
+        'Frequency': df[col].count(),
+        'Mean': round(df[col].mean(), 2),
+        'Median': round(df[col].median(), 2),
+        'Mode': round(df[col].mode()[0], 2),
+        'Variance': round(df[col].var(), 2),
+        'Std Dev': round(df[col].std(), 2),
+        'Skewness': round(df[col].skew(), 2)
+    })
+
+result_df = pd.DataFrame(summary)
+print(result_df.to_string(index=False))
+
+print("\nTarget Class Frequency (Outcome):")
+print(df['Outcome'].value_counts())
