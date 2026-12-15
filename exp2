@@ -1,0 +1,33 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("sales.csv")
+
+cols = ['Units Sold', 'Unit Price', 'Total Revenue', 'Total Cost', 'Total Profit']
+
+print("Average and Variability Analysis")
+print(df[cols].agg(['mean', 'median', 'var', 'std', 'min', 'max']).round(2))
+
+print("\nFrequency Distribution")
+
+cats = ['Region', 'Item Type', 'Sales Channel', 'Order Priority']
+
+for col in cats:
+    print("\n", col)
+    print(df[col].value_counts())
+
+# Bar Chart
+plt.figure(figsize=(10, 5)) b
+sns.countplot(data=df, y='Item Type')
+plt.title("Frequency Distribution of Item Type")
+plt.show()
+
+# Pie Chart
+df['Sales Channel'].value_counts().plot.pie(
+    autopct='%1.1f%%'
+)
+plt.title("Sales Channel Distribution")
+plt.ylabel("")
+plt.show()
